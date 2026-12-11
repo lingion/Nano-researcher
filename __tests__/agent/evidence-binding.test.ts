@@ -45,3 +45,46 @@ test('evidence-required minFetchedPages=2 cannot complete by double-citing one r
   assert.equal(result.status, 'interrupted');
   assert.match(result.state.uncertainties.join(' '), /cited fetched evidence/);
 });
+
+test('two requested URLs redirecting to the same final page count as one evidence source', () => {
+  const pages = ['https://example.com/a', 'https://example.com/b'].map((requestedUrl) => ({
+    outcome: 'success_with_content' as const,
+    requestedUrl,
+    finalUrl: 'https://www.example.com/landing',
+    title: 'Landing',
+    content: 'evidence',
+    provider: 'fake',
+    extractionWarnings: [],
+    durationMs: 1,
+    retryCount: 0,
+  }));
+  const matched = matchedFetchedEvidenceUrls(['https://example.com/a', 'https://example.com/b'], pages);
+  assert.deepEqual(matched, ['https://www.example.com/landing']);
+});
+
+test('citing a URL whose fetch failed or returned no content never counts as fetched evidence', () => {
+  const pages = [
+    { outcome: 'transport_error' as const, requestedUrl: 'https://example.com/down', finalUrl: 'https://example.com/down', title: '', content: '', provider: 'fake', extractionWarnings: [], durationMs: 1, retryCount: 0 },
+    { outcome: 'success_empty' as const, requestedUrl: 'https://example.com/empty', finalUrl: 'https://example.com/empty', title: '', content: '', provider: 'fake', extractionWarnings: [], durationMs: 1, retryCount: 0 },
+  ];
+  assert.deepEqual(matchedFetchedEvidenceUrls(['https://example.com/down', 'https://example.com/empty'], pages), []);
+});
+
+test('tracking-parameter and fragment variants of one cited page still bind to that single page', () => {
+  const pages = [{
+    outcome: 'success_with_content' as const,
+    requestedUrl: 'https://example.com/policy',
+    finalUrl: 'https://example.com/policy',
+    title: 'Policy',
+    content: 'evidence',
+    provider: 'fake',
+    extractionWarnings: [],
+    durationMs: 1,
+    retryCount: 0,
+  }];
+  const matched = matchedFetchedEvidenceUrls(
+    ['https://example.com/policy?utm_source=x', 'https://example.com/policy#section-2'],
+    pages,
+  );
+  assert.deepEqual(matched, ['https://example.com/policy']);
+});
