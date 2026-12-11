@@ -16,19 +16,24 @@ export function canonicalEvidenceUrl(raw: string): string | undefined {
 }
 
 export function matchedFetchedEvidenceUrls(evidenceUrls: string[], pages: FetchResponse[]): string[] {
-  const fetched = new Map<string, string>();
-  for (const page of pages) {
-    if (page.outcome !== 'success_with_content') continue;
-    for (const raw of [page.requestedUrl, page.finalUrl]) {
-      const canonical = canonicalEvidenceUrl(raw);
-      if (canonical) fetched.set(canonical, page.finalUrl || page.requestedUrl);
-    }
-  }
-  const matched = new Map<string, string>();
+  const citedCanonicals = new Set<string>();
   for (const raw of evidenceUrls) {
     const canonical = canonicalEvidenceUrl(raw);
-    const fetchedUrl = canonical ? fetched.get(canonical) : undefined;
-    if (canonical && fetchedUrl) matched.set(canonical, fetchedUrl);
+    if (canonical) citedCanonicals.add(canonical);
+  }
+  // Evidence binding is per fetched page: a page's requestedUrl and finalUrl
+  // are two aliases of one source, so citing both sides of a redirect must
+  // count as one evidence source, not two.
+  const matched = new Map<string, string>();
+  for (const page of pages) {
+    if (page.outcome !== 'success_with_content') continue;
+    const pageCanonicals = [page.requestedUrl, page.finalUrl]
+      .map((raw) => canonicalEvidenceUrl(raw))
+      .filter((canonical): canonical is string => canonical !== undefined);
+    if (!pageCanonicals.some((canonical) => citedCanonicals.has(canonical))) continue;
+    const representative = page.finalUrl || page.requestedUrl;
+    const key = canonicalEvidenceUrl(representative) ?? representative;
+    if (!matched.has(key)) matched.set(key, representative);
   }
   return [...matched.values()];
 }
