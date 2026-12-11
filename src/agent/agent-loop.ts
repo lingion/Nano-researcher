@@ -144,7 +144,18 @@ function buildPrompt(state: AgentState, systemPrompt?: string, protocolError?: s
   };
   });
   const promptSearchResults = takeFairByKeyWithinCharBudget(compactSearchResults, (result) => result.query, MAX_SEARCH_CONTEXT_CHARS);
-  const promptFetchedPages = compactFetchedPages.filter((_page, index) => JSON.stringify(compactFetchedPages.slice(0, index + 1)).length <= MAX_FETCHED_CONTEXT_CHARS);
+  // Longest prefix whose serialized JSON array fits the budget. Tracking the
+  // running length (2 brackets + item lengths + separating commas) selects the
+  // exact same prefix as re-serializing every prefix, in linear time instead
+  // of quadratic.
+  const promptFetchedPages: typeof compactFetchedPages = [];
+  let fetchedContextChars = 2;
+  for (const page of compactFetchedPages) {
+    const nextChars = fetchedContextChars + JSON.stringify(page).length + (promptFetchedPages.length > 0 ? 1 : 0);
+    if (nextChars > MAX_FETCHED_CONTEXT_CHARS) break;
+    promptFetchedPages.push(page);
+    fetchedContextChars = nextChars;
+  }
   const allSearchQueries = state.decisions.flatMap((decision) => decision.searchActions.map((action) => action.query));
   const allFetchUrls = state.decisions.flatMap((decision) => decision.fetchActions.map((action) => action.url));
   const allSearchActions = state.decisions.flatMap((decision) => decision.searchActions.map((action) => ({ query: action.query, retry: action.retry === true })));
