@@ -1,6 +1,6 @@
 import { judgeCandidate } from '../policy-scanner/engine/judge-candidate.ts';
 import type { DecisionContext } from './decision-context.ts';
-import { classifyCandidateTier, type CandidateTier } from './tiering.ts';
+import { classifyCandidateTier, matchesOfficialSuffix, type CandidateTier } from './tiering.ts';
 import type { CandidateVerdict, EngineInput, JudgmentEngineConfig } from './types.ts';
 import { validateJudgmentEngineConfig } from './validate-config.ts';
 
@@ -76,7 +76,7 @@ export class JudgmentEngine {
     const derivativeLike = this.config.rules.derivative_keywords.some((word) => text.slice(0, 3000).includes(word));
     const formatRisk = /%PDF-|�|We're sorry but .*JavaScript|Access Denied/i.test(String(input.candidate.content ?? '').slice(0, 500));
     const isPdf = /\.pdf(?:$|\?)/i.test(input.candidate.finalUrl);
-    const isTrustedOfficialDomain = this.config.rules.trusted_domains.some((suffix) => hostname.endsWith(suffix.replace(/^\./, '')));
+    const isTrustedOfficialDomain = this.config.rules.trusted_domains.some((suffix) => matchesOfficialSuffix(hostname, suffix));
     const isOfficialPdf = isPdf && isTrustedOfficialDomain && this.config.rules.pdf_elevation;
     const isAmbiguous = tier === 'primary_source_candidate' && derivativeLike;
 
