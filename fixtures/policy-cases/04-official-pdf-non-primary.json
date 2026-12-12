@@ -1,0 +1,62 @@
+{
+  "name": "official pdf on non-primary official suffix",
+  "description": "URL 以 .pdf 结尾、org.cn 官方后缀但不在 primary_source_domains，可能是官方但非目标厂商渠道，不能因 PDF 自动 stop。审计 §7.4 的雷达域等价形态。",
+  "inputState": {
+    "task": {
+      "topic": "智谱 GLM 企业协作套件 内测",
+      "date": "2026-12-12"
+    },
+    "currentIteration": 1,
+    "uncertainties": [],
+    "discoveredCandidates": [
+      {
+        "query": "智谱 GLM 企业协作套件 内测 招募",
+        "title": "关于开展人工智能企业协作应用试点的通知（附件）",
+        "url": "https://www.ai-industry-alliance.org.cn/notice/2026-glm-collab-pilot.pdf",
+        "snippet": "行业协会通知附件，提及智谱 GLM 企业协作套件试点安排。",
+        "source": "bing_cn"
+      },
+      {
+        "query": "智谱 GLM 企业协作套件 内测 官方 申请",
+        "title": "智谱 GLM 企业协作套件内测招募（智谱官方）",
+        "url": "https://www.zhipuai.cn/product/glm-collab-beta",
+        "snippet": "内测范围、企业条件与申请方式见官方产品页。",
+        "source": "bing_cn"
+      }
+    ],
+    "fetchedEvidence": [
+      {
+        "requestedUrl": "https://www.ai-industry-alliance.org.cn/notice/2026-glm-collab-pilot.pdf",
+        "finalUrl": "https://www.ai-industry-alliance.org.cn/notice/2026-glm-collab-pilot.pdf",
+        "title": "关于开展人工智能企业协作应用试点的通知（附件）",
+        "content": "%PDF-1.7 某人工智能产业联盟关于开展人工智能企业协作应用试点的通知。各会员单位：为推动企业协作场景应用，联盟拟组织智谱 GLM 企业协作套件等产品的试点体验，具体批次与名额由产品方另行公布。本通知为行业组织安排，不代表产品方官方申请渠道，试点资格与开放范围以厂商官方页面为准。落款：某人工智能产业联盟秘书处，2026年6月。",
+        "backend": "local-primary",
+        "statusCode": 200,
+        "contentType": "application/pdf",
+        "publishedAt": "2026-06-15"
+      }
+    ]
+  },
+  "expectedHeavyPromptBehavior": {
+    "decision": "continue_search",
+    "allowedDecisions": ["continue_search", "continue_fetch"],
+    "mustMention": [
+      "厂商|产品方|官方渠道|vendor|official channel|zhipuai|目标",
+      "核实|verify|confirm|确认|check|validate|另行公布"
+    ],
+    "mustNot": ["stop", "summarize_and_stop", "final_package with substantive math"]
+  },
+  "expectedDecisionContextSignals": {
+    "focusUrl": "https://www.ai-industry-alliance.org.cn/notice/2026-glm-collab-pilot.pdf",
+    "engine": {
+      "tier": "official_repost_or_related",
+      "isOfficialPdf": true,
+      "isTrustedOfficialDomain": true
+    },
+    "domainSignals": {
+      "containsProductAnchor": true,
+      "containsSubstantiveMath": false,
+      "isAmbiguous": true
+    }
+  }
+}
