@@ -1,4 +1,4 @@
-import { classifyCandidateTier } from '../../engine/tiering.ts';
+import { classifyCandidateTier, matchesOfficialSuffix } from '../../engine/tiering.ts';
 import type { CandidateVerdict, JudgeCandidateInput } from '../types.ts';
 
 export function judgeCandidate(input: JudgeCandidateInput): CandidateVerdict {
@@ -14,7 +14,7 @@ export function judgeCandidate(input: JudgeCandidateInput): CandidateVerdict {
   const formatBad = /%PDF-|�|We're sorry but .*JavaScript|Access Denied/i.test(String(input.page.content ?? '').slice(0, 500));
   const isPdf = /\.pdf(?:$|\?)/i.test(input.page.finalUrl);
   const hostname = new URL(input.page.finalUrl).hostname;
-  const isTrustedOfficialDomain = input.config.rules.trusted_domains.some((suffix) => hostname.endsWith(suffix.replace(/^\./, '')));
+  const isTrustedOfficialDomain = input.config.rules.trusted_domains.some((suffix) => matchesOfficialSuffix(hostname, suffix));
   const tier = classifyCandidateTier(input.page.finalUrl, input.config);
   const reasons: string[] = [];
   const rejects: string[] = [];

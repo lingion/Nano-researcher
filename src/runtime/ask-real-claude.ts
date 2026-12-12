@@ -350,6 +350,12 @@ function legacyNormalizeDecision(
     ...radarSearches,
     ...explicitSearchActions,
   ];
+  const combinedFetchActions = extractFetchActions(
+    Array.isArray(payload.fetchActions)
+      ? payload.fetchActions.map((action) => ({ ...(action as Record<string, unknown>), type: 'fetch' }))
+      : [],
+    'model-provided fetch action',
+  );
   const stopDecision = payload.stopDecision && typeof payload.stopDecision === 'object'
     ? (payload.stopDecision as Record<string, unknown>)
     : null;
@@ -378,7 +384,10 @@ function legacyNormalizeDecision(
               why: simpleJudgment ?? 'Need additional official-source searches before continuing.',
             },
           ],
-      fetchActions: [],
+      // Keep model-provided fetch actions on a mixed continuation turn; the
+      // runtime executes searches first and then these fetches. Dropping them
+      // silently loses evidence targets the model explicitly requested.
+      fetchActions: combinedFetchActions,
       finalPackage: extractFinalPackage(payload),
       uncertainties: Array.isArray(payload.uncertainties) ? payload.uncertainties : [],
       discardedLeads: [],

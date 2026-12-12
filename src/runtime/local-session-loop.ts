@@ -62,9 +62,11 @@ export async function runOneSessionIteration(
     throw new ProtocolDecisionError({ scope: 'decision', code: 'INVALID_ACTIONS', message: 'Runtime received a decision containing protocol errors' });
   }
   const actionCount = decision.searchActions.length + decision.fetchActions.length;
+  // Continuation turns may carry both search and fetch actions: legacy model
+  // shapes normalize into mixed-action decisions (search_and_fetch). The
+  // executor runs searches before fetches, so a mixed continuation is executed
+  // as-is instead of rejecting the whole turn. Terminal decisions stay strict.
   const invalidCombination =
-    (decision.decision === 'continue_search' && decision.fetchActions.length > 0) ||
-    (decision.decision === 'continue_fetch' && decision.searchActions.length > 0) ||
     (['finalize', 'stop', 'summarize_and_stop'] as string[]).includes(decision.decision) && actionCount > 0;
   if (invalidCombination) {
     throw new ProtocolDecisionError({ scope: 'decision', code: 'INVALID_ACTIONS', message: `Decision ${decision.decision} is inconsistent with supplied actions` });

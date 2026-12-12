@@ -10,6 +10,15 @@ function matchesConfiguredDomain(hostname: string, configuredDomain: string): bo
   return hostname === configuredDomain || hostname.endsWith(`.${configuredDomain}`);
 }
 
+/**
+ * Official-suffix matching must stay on a domain-label boundary: a configured
+ * ".gov.cn" suffix matches "gov.cn" and "*.gov.cn" but never a lookalike
+ * registrable domain such as "evilgov.cn".
+ */
+export function matchesOfficialSuffix(hostname: string, suffix: string): boolean {
+  return matchesConfiguredDomain(hostname, suffix.replace(/^\./, ''));
+}
+
 export function classifyCandidateTier(url: string, config: JudgmentEngineConfig): CandidateTier {
   const hostname = new URL(url).hostname;
 
@@ -21,7 +30,7 @@ export function classifyCandidateTier(url: string, config: JudgmentEngineConfig)
     return 'secondary_source_candidate';
   }
 
-  if (config.domains.official_suffixes.some((suffix) => hostname.endsWith(suffix.replace(/^\./, '')))) {
+  if (config.domains.official_suffixes.some((suffix) => matchesOfficialSuffix(hostname, suffix))) {
     return 'official_repost_or_related';
   }
 
