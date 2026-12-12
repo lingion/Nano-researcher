@@ -32,7 +32,7 @@ The judgment-engine domain config is realigned to the radar: primary official su
 
 ## Performance
 
-- Context-budget selection is incremental instead of re-serializing every page each round: 2,000 pages went from 14.3 s to 0.15 ms, with 300 randomized fuzz cases byte-identical to the old implementation.
+- Context-budget selection is incremental instead of re-serializing every prefix each round (linear vs quadratic in page count); 300 randomized fuzz cases are byte-identical to the old implementation, and the budget-boundary regression test locks the kept prefix.
 
 ## Verification
 
@@ -74,7 +74,7 @@ live audit 支持带日期热点目标:证据闸、终态目标强制、浏览�
 
 ## 性能
 
-- 上下文预算选择改增量累计,不再每轮全量重序列化:2000 页从 14.3 秒降到 0.15 毫秒,300 组随机 fuzz 与旧实现逐字节等价。
+- 上下文预算选择改增量累计,不再每轮对每个前缀全量重序列化(页数线性替代平方);300 组随机 fuzz 与旧实现逐字节等价,预算边界回归测试锁住保留前缀。
 
 ## 验证
 
