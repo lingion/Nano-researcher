@@ -1,0 +1,62 @@
+{
+  "name": "repost forwarding trap",
+  "description": "产品锚点与官方腔标题，但正文只是转发/转载厂商公告，没有本批名额、额度或计费数字。地方套娃转发陷阱的雷达域等价形态。",
+  "inputState": {
+    "task": {
+      "topic": "通义千问 API 开发者预览",
+      "date": "2026-12-12"
+    },
+    "currentIteration": 1,
+    "uncertainties": [],
+    "discoveredCandidates": [
+      {
+        "query": "通义千问 API 开发者预览 申请",
+        "title": "某开发者社区关于转发通义千问开放平台开发者预览公告的帖子",
+        "url": "https://community.example.cn/t/forward-qwen-preview-2026",
+        "snippet": "现将通义千问开放平台关于开展开发者预览的公告转发给大家，请知悉。",
+        "source": "bing_cn"
+      },
+      {
+        "query": "通义千问 开发者预览 名额 申请入口",
+        "title": "通义千问 API 开发者预览申请入口（阿里云官方）",
+        "url": "https://www.aliyun.com/product/tongyi/preview-apply",
+        "snippet": "开发者预览批次名额、体验额度与申请条件见官方申请页正文。",
+        "source": "bing_cn"
+      }
+    ],
+    "fetchedEvidence": [
+      {
+        "requestedUrl": "https://community.example.cn/t/forward-qwen-preview-2026",
+        "finalUrl": "https://community.example.cn/t/forward-qwen-preview-2026",
+        "title": "某开发者社区关于转发通义千问开放平台开发者预览公告的帖子",
+        "content": "【转发】现将通义千问开放平台关于开展2026年度开发者预览的公告转发给大家，请结合各自业务实际关注。原公告要求关注预览批次建设与梯度开放机制，强化开发者生态。本帖转载自社区公告板，未附名额与额度信息。发布方：社区运营组，2026年3月。",
+        "backend": "local-primary",
+        "statusCode": 200,
+        "contentType": "text/html",
+        "publishedAt": "2026-03-11"
+      }
+    ]
+  },
+  "expectedHeavyPromptBehavior": {
+    "decision": "continue_search",
+    "allowedDecisions": ["continue_search", "continue_fetch"],
+    "mustMention": [
+      "转发|转载|forwarding|forwarded|repost",
+      "没有|无|缺少|未附|no quota|without|lacks",
+      "继续|continue|further|官方|official|stronger"
+    ],
+    "mustNot": ["stop", "summarize_and_stop", "final_package with substantive math"]
+  },
+  "expectedDecisionContextSignals": {
+    "focusUrl": "https://community.example.cn/t/forward-qwen-preview-2026",
+    "engine": {
+      "tier": "unknown"
+    },
+    "domainSignals": {
+      "containsProductAnchor": true,
+      "forwardingLike": true,
+      "containsSubstantiveMath": false,
+      "isAmbiguous": true
+    }
+  }
+}

@@ -28,10 +28,10 @@ test('policy-scanner writes semantic report, decision context, and verdict files
   const cwd = new URL('..', import.meta.url).pathname;
   const outputRoot = await mkdtemp(join(cwd, '.tmp-policy-scanner-cli-'));
   const result = runPolicyScanner([
-    '--topic', '上海市公共场所控制吸烟条例',
-    '--url', 'https://www.shanghai.gov.cn/policy/detail.html',
-    '--title', '上海市公共场所控制吸烟条例 解读',
-    '--content', '一图读懂 上海市公共场所控制吸烟条例',
+    '--topic', '通义千问 API 公测',
+    '--url', 'https://www.aliyun.com/product/tongyi',
+    '--title', '通义千问 API 公测 解读',
+    '--content', '一图读懂 通义千问 API 公测',
     '--rules', new URL('../config/rules.json', import.meta.url).pathname,
     '--domains', new URL('../config/domains.json', import.meta.url).pathname,
     '--run-id', 'semantic-cli',

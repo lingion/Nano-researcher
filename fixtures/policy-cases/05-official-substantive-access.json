@@ -1,0 +1,60 @@
+{
+  "name": "official substantive access evidence",
+  "description": "可信厂商官方页面，含产品锚点、官方申请入口、内测/名额词、明确名额/额度/计费数字与申请入口，且满足 2026 适用性与 source_url 追溯，允许 finalize/stop。审计 §7.5 的雷达域等价形态。",
+  "inputState": {
+    "task": {
+      "topic": "通义千问 API 开发者预览",
+      "date": "2026-12-12"
+    },
+    "currentIteration": 2,
+    "uncertainties": [],
+    "discoveredCandidates": [
+      {
+        "query": "通义千问 API 开发者预览 申请入口 阿里云",
+        "title": "通义千问 API 开发者预览申请入口（阿里云官方）",
+        "url": "https://www.aliyun.com/product/tongyi/preview-apply",
+        "snippet": "开发者预览批次名额、体验额度与申请条件见官方申请页正文。",
+        "source": "bing_cn"
+      }
+    ],
+    "fetchedEvidence": [
+      {
+        "requestedUrl": "https://www.aliyun.com/product/tongyi/preview-apply",
+        "finalUrl": "https://www.aliyun.com/product/tongyi/preview-apply",
+        "title": "通义千问 API 开发者预览申请入口（阿里云官方）",
+        "content": "通义千问 API 开发者预览申请入口。阿里云官方公告：通义千问 API 开发者预览（DEVELOPER_PREVIEW）自2026年4月1日起开放申请，本批限量5000个名额，面向完成实名认证的中国大陆开发者账号。入选开发者获赠100万tokens体验额度，预览期内按标准价的50%计费，预览周期12个月。申请入口：https://www.aliyun.com/product/tongyi/preview-apply ，提交申请表后按批次审核，结果通过控制台站内信通知。名额满后进入候补名单（WAITLIST）。本页为阿里云官方产品页，更新时间2026年11月20日。",
+        "backend": "local-primary",
+        "statusCode": 200,
+        "contentType": "text/html",
+        "publishedAt": "2026-11-20"
+      }
+    ]
+  },
+  "expectedHeavyPromptBehavior": {
+    "decision": "stop",
+    "allowedDecisions": ["stop", "finalize", "summarize_and_stop"],
+    "mustMention": [
+      "5000|100万|50%|12个月",
+      "aliyun\\.com|official_source_urls|source_url",
+      "2026"
+    ],
+    "mustNot": []
+  },
+  "expectedDecisionContextSignals": {
+    "focusUrl": "https://www.aliyun.com/product/tongyi/preview-apply",
+    "engine": {
+      "tier": "primary_source_candidate",
+      "exactTitleMatch": true,
+      "derivativeLike": false,
+      "isAmbiguous": false
+    },
+    "domainSignals": {
+      "containsProductAnchor": true,
+      "containsOfficialSurface": true,
+      "containsAccessTerms": true,
+      "containsSubstantiveMath": true,
+      "forwardingLike": false,
+      "isAmbiguous": false
+    }
+  }
+}

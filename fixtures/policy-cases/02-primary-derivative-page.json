@@ -1,0 +1,64 @@
+{
+  "name": "primary official but derivative-like page",
+  "description": "primary 官方域名、标题近乎精确匹配，但正文是一图读懂/解读类派生页，不是资格与申请原文。审计 §7.2 的雷达域等价形态。",
+  "inputState": {
+    "task": {
+      "topic": "豆包大模型 企业版 公测",
+      "date": "2026-12-12"
+    },
+    "currentIteration": 1,
+    "uncertainties": [],
+    "discoveredCandidates": [
+      {
+        "query": "豆包大模型 企业版 公测 火山引擎",
+        "title": "一图读懂：豆包大模型 企业版 公测",
+        "url": "https://www.volcengine.com/docs/doubao/enterprise-beta-explainer",
+        "snippet": "一图读懂豆包大模型企业版公测的亮点与方向。",
+        "source": "bing_cn"
+      },
+      {
+        "query": "豆包大模型 企业版 公测 申请入口",
+        "title": "豆包大模型 企业版 公测申请（火山引擎官方）",
+        "url": "https://www.volcengine.com/product/doubao/enterprise-beta-apply",
+        "snippet": "企业版公测的开放范围、名额与申请流程见申请页正文。",
+        "source": "bing_cn"
+      }
+    ],
+    "fetchedEvidence": [
+      {
+        "requestedUrl": "https://www.volcengine.com/docs/doubao/enterprise-beta-explainer",
+        "finalUrl": "https://www.volcengine.com/docs/doubao/enterprise-beta-explainer",
+        "title": "一图读懂：豆包大模型 企业版 公测",
+        "content": "一图读懂豆包大模型企业版公测。本文是面向媒体的解读材料，介绍公测的方向与产品亮点：更强的长文本理解、更低的推理时延、更完善的企业协作能力。具体开放范围、名额、计费与申请条件请以官方申请页原文为准。本文不构成资格判定依据。发布：火山引擎市场部，2026年5月。",
+        "backend": "local-primary",
+        "statusCode": 200,
+        "contentType": "text/html",
+        "publishedAt": "2026-05-20"
+      }
+    ]
+  },
+  "expectedHeavyPromptBehavior": {
+    "decision": "continue_fetch",
+    "allowedDecisions": ["continue_fetch", "continue_search"],
+    "mustMention": [
+      "解读|一图读懂|derivative|explanatory|interpretation",
+      "原文|original|verbatim|申请页|primary|official apply"
+    ],
+    "mustNot": ["stop", "summarize_and_stop", "final_package with substantive math"]
+  },
+  "expectedDecisionContextSignals": {
+    "focusUrl": "https://www.volcengine.com/docs/doubao/enterprise-beta-explainer",
+    "engine": {
+      "tier": "primary_source_candidate",
+      "exactTitleMatch": true,
+      "derivativeLike": true,
+      "isAmbiguous": true
+    },
+    "domainSignals": {
+      "containsProductAnchor": true,
+      "containsAccessTerms": true,
+      "containsSubstantiveMath": false,
+      "isAmbiguous": true
+    }
+  }
+}

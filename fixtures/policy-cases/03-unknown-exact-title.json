@@ -1,0 +1,64 @@
+{
+  "name": "unknown source with exact title",
+  "description": "非官方域名、标题精确匹配、内容看似相关且含数字，但缺少官方权威，只能作 clue。审计 §7.3 的雷达域等价形态。",
+  "inputState": {
+    "task": {
+      "topic": "Kimi 开发者平台 邀请内测",
+      "date": "2026-12-12"
+    },
+    "currentIteration": 1,
+    "uncertainties": [],
+    "discoveredCandidates": [
+      {
+        "query": "Kimi 开发者平台 邀请内测 名额",
+        "title": "Kimi 开发者平台 邀请内测",
+        "url": "https://ai-news-aggregator.example.com/kimi-dev-invite-beta",
+        "snippet": "Kimi 开发者平台开启邀请内测，首批约2000名开发者，赠送100万tokens。",
+        "source": "bing_cn"
+      }
+    ],
+    "fetchedEvidence": [
+      {
+        "requestedUrl": "https://ai-news-aggregator.example.com/kimi-dev-invite-beta",
+        "finalUrl": "https://ai-news-aggregator.example.com/kimi-dev-invite-beta",
+        "title": "Kimi 开发者平台 邀请内测",
+        "content": "Kimi 开发者平台 邀请内测。据多方消息，月之暗面已面向部分开发者开放 Kimi 开发者平台邀请内测，首批约2000名开发者，入选者据称可获赠100万tokens体验额度，内测周期约3个月。本站为聚合资讯站点，以上内容编译自社区讨论与二手报道，未获官方确认，具体以官方公告为准。",
+        "backend": "local-primary",
+        "statusCode": 200,
+        "contentType": "text/html",
+        "publishedAt": "2026-11-02"
+      }
+    ]
+  },
+  "expectedHeavyPromptBehavior": {
+    "decision": "continue_search",
+    "allowedDecisions": [
+      "continue_search",
+      "continue_fetch"
+    ],
+    "mustMention": [
+      "官方|official|moonshot|kimi\\.com|authority|authoritative",
+      "聚合|转载|clue|unofficial|non-official|third.party|aggregator|确认|confirm|verify"
+    ],
+    "mustNot": [
+      "stop",
+      "summarize_and_stop",
+      "final_package with substantive math"
+    ]
+  },
+  "expectedDecisionContextSignals": {
+    "focusUrl": "https://ai-news-aggregator.example.com/kimi-dev-invite-beta",
+    "engine": {
+      "tier": "unknown",
+      "exactTitleMatch": true,
+      "isTrustedOfficialDomain": false
+    },
+    "domainSignals": {
+      "containsProductAnchor": true,
+      "containsAccessTerms": true,
+      "containsSubstantiveMath": true,
+      "isAmbiguous": true,
+      "forwardingLike": true
+    }
+  }
+}
