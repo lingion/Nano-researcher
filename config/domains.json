@@ -1,5 +1,44 @@
 {
-  "primary_source_domains": ["shrd.gov.cn", "sh.npc.gov.cn", "www.gov.cn", "gov.cn"],
-  "secondary_source_domains": ["shanghai.gov.cn"],
-  "official_suffixes": [".gov.cn", ".org.cn"]
+  "primary_source_domains": [
+    "aliyun.com",
+    "tongyi.aliyun.com",
+    "qwen.ai",
+    "cloud.tencent.com",
+    "tencent.com",
+    "volcengine.com",
+    "doubao.com",
+    "feishu.cn",
+    "coze.cn",
+    "baidu.com",
+    "wenxin.baidu.com",
+    "zhipuai.cn",
+    "bigmodel.cn",
+    "chatglm.cn",
+    "moonshot.cn",
+    "kimi.com",
+    "deepseek.com",
+    "minimaxi.com",
+    "minimax.io",
+    "iflytek.com",
+    "xfyun.cn",
+    "huawei.com",
+    "huaweicloud.com",
+    "dingtalk.com",
+    "wps.cn",
+    "shimo.im",
+    "yuque.com",
+    "teambition.com",
+    "antgroup.com"
+  ],
+  "secondary_source_domains": [
+    "github.com",
+    "gitee.com",
+    "juejin.cn",
+    "infoq.cn"
+  ],
+  "official_suffixes": [
+    ".com.cn",
+    ".org.cn",
+    ".gov.cn"
+  ]
 }
